@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Appli Propreté</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .logo {
+            background: white;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .current-page {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .current-page h2 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .current-page p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .back-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            padding: 12px 25px;
+            cursor: pointer;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .nav-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .nav-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .nav-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+            color: #667eea;
+        }
+
+        .nav-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .nav-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .fiches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .fiche-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .fiche-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+
+        .fiche-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+            color: #667eea;
+        }
+
+        .fiche-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .fiche-description {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .fiche-status {
+            display: inline-block;
+            background: #e8f5e8;
+            color: #2d5a2d;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Styles pour les fiches détaillées */
+        .fiche-detail {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            color: #333;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section-content {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .section-content h4 {
+            color: #333;
+            margin: 15px 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .section-content ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .section-content ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .section-content li {
+            margin: 8px 0;
+        }
+
+        /* Styles pour les produits */
+        .product-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .link-button {
+            background: #667eea;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .link-button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .link-button:active {
+            transform: translateY(0);
+        }
+
+        /* Styles pour les tableaux de dosage */
+        .dosage-table {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9ff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .dosage-table h4 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .dosage-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .dosage-table th,
+        .dosage-table td {
+            padding: 8px 6px;
+            text-align: center;
+            border: 1px solid #d1d5db;
+        }
+
+        .dosage-table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .dosage-table td {
+            background: white;
+            color: #333;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page d'accueil -->
+        <div id="home" class="page active">
+            <div class="header">
+                <div class="logo">🏠</div>
+                <h1>Mon Appli Propreté</h1>
+                <p class="subtitle">Solution complète pour les bailleurs sociaux</p>
+            </div>
+
+            <div class="current-page">
+                <h2>🏡 Page d'Accueil</h2>
+                <p>Bienvenue sur votre application de gestion de la propreté</p>
+            </div>
+
+            <div class="nav-grid">
+                <div class="nav-card" onclick="showPage('fiches-methodes')">
+                    <span class="nav-icon">📋</span>
+                    <h3 class="nav-title">Fiches Méthodes</h3>
+                    <p class="nav-description">Procédures détaillées et guides pratiques pour l'entretien et le nettoyage</p>
+                </div>
+
+                <div class="nav-card" onclick="showPage('organisation-localisation')">
+                    <span class="nav-icon">🏢</span>
+                    <h3 class="nav-title">Organisation par localisation</h3>
+                    <p class="nav-description">Gestion spécifique par zone : halls, escaliers, ascenseurs</p>
+                </div>
+
+                <div class="nav-card" onclick="showPage('les-produits')">
+                    <span class="nav-icon">🧴</span>
+                    <h3 class="nav-title">Les produits disponibles</h3>
+                    <p class="nav-description">Catalogue des produits d'entretien recommandés</p>
+                </div>
+
+                <div class="nav-card" onclick="alert('Section en cours de développement')">
+                    <span class="nav-icon">🧽</span>
+                    <h3 class="nav-title">Les matériels disponibles</h3>
+                    <p class="nav-description">Équipements, outils et accessoires de nettoyage</p>
+                </div>
+
+                <div class="nav-card" onclick="alert('Section en cours de développement')">
+                    <span class="nav-icon">📅</span>
+                    <h3 class="nav-title">Mon planning</h3>
+                    <p class="nav-description">Organisation des tâches de nettoyage</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Fiches Méthodes -->
+        <div id="fiches-methodes" class="page">
+            <button class="back-button" onclick="showPage('home')">← Retour à l'accueil</button>
+
+            <div class="header">
+                <div class="logo">📋</div>
+                <h1>Fiches Méthodes</h1>
+                <p class="subtitle">Procédures d'entretien et de nettoyage</p>
+            </div>
+
+            <div class="current-page">
+                <h2>📋 Fiches Méthodes</h2>
+                <p>Sélectionnez la procédure que vous souhaitez consulter</p>
+            </div>
+
+            <div class="fiches-grid">
+                <div class="fiche-card" onclick="showPage('fiche-depoussierage')">
+                    <span class="fiche-icon">🧹</span>
+                    <h3 class="fiche-title">Dépoussiérage des hauteurs</h3>
+                    <p class="fiche-description">Techniques et équipements pour le nettoyage des surfaces en hauteur</p>
+                    <span class="fiche-status">Disponible</span>
+                </div>
+
+                <div class="fiche-card" onclick="showPage('fiche-essuyage')">
+                    <span class="fiche-icon">🧽</span>
+                    <h3 class="fiche-title">Essuyage humide des équipements et objets contacts</h3>
+                    <p class="fiche-description">Procédure pour l'entretien des surfaces de contact fréquent</p>
+                    <span class="fiche-status">Disponible</span>
+                </div>
+
+                <div class="fiche-card" onclick="alert('Fiche en cours de développement')">
+                    <span class="fiche-icon">🪟</span>
+                    <h3 class="fiche-title">Lavage de la vitrerie et des miroirs</h3>
+                    <p class="fiche-description">Techniques pour obtenir des surfaces vitrées impeccables</p>
+                    <span class="fiche-status">Disponible</span>
+                </div>
+
+                <div class="fiche-card" onclick="alert('Fiche en cours de développement')">
+                    <span class="fiche-icon">🧹</span>
+                    <h3 class="fiche-title">Balayage à sec des sols</h3>
+                    <p class="fiche-description">Méthode de nettoyage sans utilisation d'eau</p>
+                    <span class="fiche-status">Disponible</span>
+                </div>
+
+                <div class="fiche-card" onclick="alert('Fiche en cours de développement')">
+                    <span class="fiche-icon">💧</span>
+                    <h3 class="fiche-title">Balayage humide des sols</h3>
+                    <p class="fiche-description">Technique de balayage avec utilisation d'eau pour un nettoyage approfondi</p>
+                    <span class="fiche-status">Disponible</span>
+                </div>
+
+                <div class="fiche-card" onclick="alert('Fiche en cours de développement')">
+                    <span class="fiche-icon">🪣</span>
+                    <h3 class="fiche-title">Lavage double seau des sols</h3>
+                    <p class="fiche-description">Méthode professionnelle avec séparation eau propre/eau sale</p>
+                    <span class="fiche-status">Disponible</span>
+                </div>
+
+                <div class="fiche-card" onclick="alert('Fiche en cours de développement')">
+                    <span class="fiche-icon">🧼</span>
+                    <h3 class="fiche-title">Lavage pré imprégnation des sols</h3>
+                    <p class="fiche-description">Technique avec produit pré-imprégné pour un nettoyage efficace</p>
+                    <span class="fiche-status">Disponible</span>
+                </div>
+
+                <div class="fiche-card" onclick="alert('Fiche en cours de développement')">
+                    <span class="fiche-icon">🗑️</span>
+                    <h3 class="fiche-title">Lavage conteneurs (bacs roulants)</h3>
+                    <p class="fiche-description">Procédure de nettoyage et désinfection des bacs à déchets</p>
+                    <span class="fiche-status">Disponible</span>
+                </div>
+
+                <div class="fiche-card" onclick="alert('Fiche en cours de développement')">
+                    <span class="fiche-icon">🏠</span>
+                    <h3 class="fiche-title">Lavage local OM</h3>
+                    <p class="fiche-description">Nettoyage approfondi du local ordures ménagères</p>
+                    <span class="fiche-status">Disponible</span>
+                </div>
+
+                <div class="fiche-card" onclick="alert('Fiche en cours de développement')">
+                    <span class="fiche-icon">📮</span>
+                    <h3 class="fiche-title">Lavage des bornes collectives</h3>
+                    <p class="fiche-description">Entretien des bornes de collecte des déchets extérieures</p>
+                    <span class="fiche-status">Disponible</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Organisation par localisation -->
+        <div id="organisation-localisation" class="page">
+            <button class="back-button" onclick="showPage('home')">← Retour à l'accueil</button>
+
+            <div class="header">
+                <div class="logo">🏢</div>
+                <h1>Organisation par localisation</h1>
+                <p class="subtitle">Gestion par zones d'intervention</p>
+            </div>
+
+            <div class="current-page">
+                <h2>🏢 Organisation par localisation</h2>
+                <p>Sélectionnez la zone pour accéder aux procédures</p>
+            </div>
+
+            <div class="fiches-grid">
+                <div class="fiche-card" onclick="showPage('zone-abords')">
+                    <span class="fiche-icon">🧹</span>
+                    <h3 class="fiche-title">Abords</h3>
+                    <p class="fiche-description">Entretien des trottoirs et allées d'accès (1,5 m pied d'immeuble)</p>
+                    <span class="fiche-status">Disponible</span>
+                </div>
+
+                <div class="fiche-card" onclick="alert('Zone en cours de développement')">
+                    <span class="fiche-icon">🧽</span>
+                    <h3 class="fiche-title">Hall</h3>
+                    <p class="fiche-description">Nettoyage des halls d'entrée</p>
+                    <span class="fiche-status">Disponible</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fiche Dépoussiérage -->
+        <div id="fiche-depoussierage" class="page">
+            <button class="back-button" onclick="showPage('fiches-methodes')">← Retour aux Fiches Méthodes</button>
+
+            <div class="header">
+                <div class="logo">🧹</div>
+                <h1>Dépoussiérage des hauteurs</h1>
+                <p class="subtitle">Fiche méthode détaillée</p>
+            </div>
+
+            <div class="fiche-detail">
+                <div class="section-card">
+                    <h3 class="section-title">🎯 Objectif</h3>
+                    <p class="section-content">
+                        Éliminer la poussière et les salissures présentes sur les surfaces en hauteur de manière sécurisée et efficace.
+                    </p>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">🧴 Produits et matériel</h3>
+                    <div class="section-content">
+                        <h4>Matériel :</h4>
+                        <ul><li>Tête de loup sur perche</li></ul>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">⚙️ Déroulement de l'opération</h3>
+                    <div class="section-content">
+                        <h4>Étapes à suivre :</h4>
+                        <ol>
+                            <li>S'équiper de ses E.P.I.</li>
+                            <li>Positionner la tête de loup dans un angle de la zone à dépoussiérer</li>
+                            <li>Faire tourner la tête de loup en suivant le mur et en marche avant</li>
+                            <li>Réaliser le détourage de l'ensemble de la zone</li>
+                            <li>Nettoyer et ranger l'équipement</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">✅ Résultat qualité observable</h3>
+                    <div class="section-content">
+                        <ul>
+                            <li>Absence de poussière visible sur toutes les surfaces traitées</li>
+                            <li>Ventilations dégagées et sans obstruction</li>
+                            <li>Aucune trace ou résidu sur les surfaces</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">🦺 Équipement de Protection Individuel</h3>
+                    <div class="section-content">
+                        <ul>
+                            <li><strong>Obligatoire :</strong><ul><li>Chaussures de sécurité antidérapantes</li></ul></li>
+                            <li><strong>Recommandé :</strong><ul><li>Lunettes de protection</li><li>Gants de protection</li><li>Masque anti-poussière FFP1</li><li>Vêtements de travail appropriés</li></ul></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fiche Essuyage -->
+        <div id="fiche-essuyage" class="page">
+            <button class="back-button" onclick="showPage('fiches-methodes')">← Retour aux Fiches Méthodes</button>
+
+            <div class="header">
+                <div class="logo">🧽</div>
+                <h1>Essuyage humide des équipements</h1>
+                <p class="subtitle">Fiche méthode détaillée</p>
+            </div>
+
+            <div class="fiche-detail">
+                <div class="section-card">
+                    <h3 class="section-title">🎯 Objectif</h3>
+                    <p class="section-content">
+                        Nettoyer et désinfecter les surfaces de contact fréquent pour éliminer les salissures et réduire les risques sanitaires.
+                    </p>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">🧴 Produits et matériel</h3>
+                    <div class="section-content">
+                        <h4>Matériel :</h4>
+                        <ul>
+                            <li>Chiffon microfibre</li>
+                            <li>Pulvérisateur</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">⚙️ Déroulement de l'opération</h3>
+                    <div class="section-content">
+                        <h4>Étapes à suivre :</h4>
+                        <ol>
+                            <li>Pulvériser en brouillard sur le tissus microfibre déplié</li>
+                            <li>Plier en 4 ou 8 le tissus d'essuyage</li>
+                            <li>Essuyer toutes les surfaces de contact en effectuant des mouvements réguliers</li>
+                            <li>Insister sur les zones les plus sollicitées</li>
+                            <li>Déplier et changer de face lorsque le tissus est souillé</li>
+                            <li>Nettoyer et ranger l'équipement</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">✅ Résultat qualité observable</h3>
+                    <div class="section-content">
+                        <ul>
+                            <li>Surfaces propres et sans traces</li>
+                            <li>Absence de salissures volantes et collantes</li>
+                            <li>Équipements fonctionnels après nettoyage</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">🦺 Équipement de Protection Individuel</h3>
+                    <div class="section-content">
+                        <ul>
+                            <li><strong>Obligatoire :</strong><ul><li>Chaussures de sécurité antidérapantes</li></ul></li>
+                            <li><strong>Recommandé :</strong><ul><li>Lunettes de protection</li><li>Gants de protection</li><li>Vêtements de travail appropriés</li></ul></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zone Abords -->
+        <div id="zone-abords" class="page">
+            <button class="back-button" onclick="showPage('organisation-localisation')">← Retour à Organisation par localisation</button>
+
+            <div class="header">
+                <div class="logo">🧹</div>
+                <h1>Abords</h1>
+                <p class="subtitle">Entretien des abords d'immeuble (1,5 m pied d'immeuble)</p>
+            </div>
+
+            <div class="current-page">
+                <h2>🧹 Zone Abords</h2>
+                <p>Procédure d'entretien complète des abords d'immeuble</p>
+            </div>
+
+            <div class="fiche-detail">
+                <div class="section-card">
+                    <h3 class="section-title">📋 Procédure d'entretien</h3>
+                    <div class="section-content">
+                        <h4>Étapes à suivre :</h4>
+                        <ol>
+                            <li>
+                                <strong>Enlèvement des toiles d'araignées</strong><br>
+                                <em>→ Fiche méthode : <span onclick="showPage('fiche-depoussierage')" style="color: #667eea; cursor: pointer; text-decoration: underline;">Dépoussiérage des hauteurs</span></em>
+                            </li>
+                            <li>
+                                <strong>Ramassage des déchets au sol</strong><br>
+                                <em>→ Fiche méthode : Ramassage des déchets (en cours de développement)</em>
+                            </li>
+                            <li>
+                                <strong>Lavage vitrerie</strong><br>
+                                <em>→ Fiche méthode : Lavage vitrerie et miroirs (en cours de développement)</em>
+                            </li>
+                            <li>
+                                <strong>Essuyage humide des équipements (interphonie, poignée, interrupteurs...)</strong><br>
+                                <em>→ Fiche méthode : <span onclick="showPage('fiche-essuyage')" style="color: #667eea; cursor: pointer; text-decoration: underline;">Essuyage humide des équipements</span></em>
+                            </li>
+                            <li>
+                                <strong>Balayage à sec des sols</strong><br>
+                                <em>→ Fiche méthode : Balayage à sec des sols (en cours de développement)</em>
+                            </li>
+                            <li>
+                                <strong>Lavage des sols</strong><br>
+                                <em>→ Fiche méthode : Lavage des sols (en cours de développement)</em>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">📏 Zone d'intervention</h3>
+                    <div class="section-content">
+                        <p><strong>Périmètre :</strong> 1,5 mètre à partir du pied d'immeuble</p>
+                        <p><strong>Surfaces concernées :</strong> Trottoirs, allées d'accès, entrées et zones périphériques du bâtiment</p>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">⏰ Fréquence recommandée</h3>
+                    <div class="section-content">
+                        <ul>
+                            <li>Ramassage des déchets : Quotidien</li>
+                            <li>Balayage à sec : 2-3 fois par semaine</li>
+                            <li>Essuyage équipements : Hebdomadaire</li>
+                            <li>Lavage vitres et sols : Selon besoin</li>
+                            <li>Enlèvement toiles d'araignées : Mensuel</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Les produits disponibles -->
+        <div id="les-produits" class="page">
+            <button class="back-button" onclick="showPage('home')">← Retour à l'accueil</button>
+
+            <div class="header">
+                <div class="logo">🧴</div>
+                <h1>Les produits disponibles</h1>
+                <p class="subtitle">Catalogue des produits d'entretien avec documentation</p>
+            </div>
+
+            <div class="current-page">
+                <h2>🧴 Les produits disponibles</h2>
+                <p>Sélectionnez un produit pour accéder à sa documentation</p>
+            </div>
+
+            <div class="fiches-grid">
+                <div class="fiche-card">
+                    <span class="fiche-icon">🧼</span>
+                    <h3 class="fiche-title">Nettoyant multi-surfaces GREEN LINE</h3>
+                    <p class="fiche-description">Produit polyvalent pour le nettoyage des surfaces dures (carrelage, thermoplastique, toutes surfaces lavables)</p>
+                    
+                    <div class="dosage-table">
+                        <h4>📏 Dosage recommandé</h4>
+                        <table>
+                            <tr>
+                                <th>Dosage</th>
+                                <th>Pulvérisateur 600mL</th>
+                                <th>Seau 5L</th>
+                            </tr>
+                            <tr>
+                                <td>0,5%</td>
+                                <td>3mL</td>
+                                <td>25mL</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="product-links">
+                        <div class="link-button" onclick="showPage('fiche-technique-greenline')">
+                            📄 Fiche technique
+                        </div>
+                        <div class="link-button" onclick="showPage('fds-greenline')">
+                            ⚠️ Fiche données sécurité
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fiche-card">
+                    <span class="fiche-icon">🪟</span>
+                    <h3 class="fiche-title">Nettoyant vitres</h3>
+                    <p class="fiche-description">Produit spécialisé pour le nettoyage des surfaces vitrées</p>
+                    
+                    <div class="dosage-table">
+                        <h4>📏 Dosage recommandé</h4>
+                        <table>
+                            <tr>
+                                <th>Dosage</th>
+                                <th>Pulvérisateur 600mL</th>
+                                <th>Seau 5L</th>
+                            </tr>
+                            <tr>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="product-links">
+                        <div class="link-button" onclick="alert('Fiche technique - Nettoyant vitres')">
+                            📄 Fiche technique
+                        </div>
+                        <div class="link-button" onclick="alert('Fiche données sécurité - Nettoyant vitres')">
+                            ⚠️ Fiche données sécurité
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fiche-card">
+                    <span class="fiche-icon">🧽</span>
+                    <h3 class="fiche-title">Détergent - Désinfectant</h3>
+                    <p class="fiche-description">Produit 2 en 1 pour nettoyer et désinfecter les surfaces</p>
+                    
+                    <div class="dosage-table">
+                        <h4>📏 Dosage recommandé</h4>
+                        <table>
+                            <tr>
+                                <th>Dosage</th>
+                                <th>Pulvérisateur 600mL</th>
+                                <th>Seau 5L</th>
+                            </tr>
+                            <tr>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="product-links">
+                        <div class="link-button" onclick="alert('Fiche technique - Détergent Désinfectant - En attente du lien')">
+                            📄 Fiche technique
+                        </div>
+                        <div class="link-button" onclick="alert('Fiche données sécurité - Détergent Désinfectant - En attente du lien')">
+                            ⚠️ Fiche données sécurité
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fiche-card">
+                    <span class="fiche-icon">🚿</span>
+                    <h3 class="fiche-title">Détergent détartrant</h3>
+                    <p class="fiche-description">Produit spécialisé pour nettoyer et détartrer les surfaces</p>
+                    
+                    <div class="dosage-table">
+                        <h4>📏 Dosage recommandé</h4>
+                        <table>
+                            <tr>
+                                <th>Dosage</th>
+                                <th>Pulvérisateur 600mL</th>
+                                <th>Seau 5L</th>
+                            </tr>
+                            <tr>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="product-links">
+                        <div class="link-button" onclick="alert('Fiche technique - Détergent détartrant - En attente du lien')">
+                            📄 Fiche technique
+                        </div>
+                        <div class="link-button" onclick="alert('Fiche données sécurité - Détergent détartrant - En attente du lien')">
+                            ⚠️ Fiche données sécurité
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fiche technique GREEN LINE -->
+        <div id="fiche-technique-greenline" class="page">
+            <button class="back-button" onclick="showPage('les-produits')">← Retour aux produits</button>
+
+            <div class="header">
+                <div class="logo">📄</div>
+                <h1>GREEN LINE Nettoyant Parfumé</h1>
+                <p class="subtitle">Fiche technique</p>
+            </div>
+
+            <div class="current-page">
+                <h2>📄 Fiche technique</h2>
+                <p>Documentation technique du produit</p>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 30px;">
+                <div class="link-button" onclick="window.open('https://www.dropbox.com/scl/fi/2op2vse2a78cfu49gmwjs/GreenLine-Nettoyant-parfum-5L.pdf?rlkey=9u3g6d65zln20vhk9wq8iqiv5&dl=1', '_blank')" style="display: inline-block;">
+                    📥 Télécharger la fiche technique PDF
+                </div>
+            </div>
+
+            <div class="fiche-detail">
+                <div class="section-card">
+                    <h3 class="section-title">🎯 Utilisation</h3>
+                    <div class="section-content">
+                        <p>Green-Line Nettoyant Parfumé est un nettoyant écologique multi-usages très performant. Prêt à l'emploi ou dilué, en utilisation manuelle ou mécanique, ce nettoyant écologique à pH neutre, non moussant et agréé contact alimentaire, assure un nettoyage efficace de tous les sols et de toutes les surfaces lavables, y compris les sols protégés et surfaces fragiles.</p>
+                        
+                        <p><strong>Caractéristiques principales :</strong></p>
+                        <ul>
+                            <li>Nettoyant écologique concentré multi-usages</li>
+                            <li>Non moussant</li>
+                            <li>Agréé contact alimentaire</li>
+                            <li>Adapté pour des entretiens réguliers</li>
+                            <li>Redonne brillance et éclat sans laisser de traces</li>
+                            <li>Agit rapidement avec une agréable odeur florale</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">🔬 Caractéristiques</h3>
+                    <div class="section-content">
+                        <ul>
+                            <li><strong>Aspect :</strong> liquide vert parfumé</li>
+                            <li><strong>pH (pur) :</strong> 9 (± 0,5)</li>
+                            <li><strong>Densité à 20°C :</strong> 1,010 g/cm³ (± 0,05)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">⚙️ Mode d'emploi</h3>
+                    <div class="section-content">
+                        <p>Green-Line Nettoyant Parfumé s'applique :</p>
+                        <ul>
+                            <li><strong>Dilué</strong> pour les sols et surfaces en application manuelle ou mécanique</li>
+                            <li><strong>Pur</strong> en pulvérisation directe sur la surface à traiter (uniquement pour surfaces très sales/encrassées)</li>
+                        </ul>
+                        <p><strong>Important :</strong> Un rinçage est obligatoire dans le cas d'une utilisation en milieu alimentaire. Sa formulation lui permet un rinçage facilité.</p>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">📏 Dosage recommandé</h3>
+                    <div class="section-content">
+                        <p><strong>Pour 5L d'eau :</strong> 60 à 85 ml en fonction du degré de salissure, du suivi de l'entretien et du mode d'application (1,2 à 1,7% en utilisation autolaveuse).</p>
+                        <p><em>Un dosage correct permet de réaliser des économies et de réduire l'incidence du produit sur l'environnement.</em></p>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">⚠️ Recommandations</h3>
+                    <div class="section-content">
+                        <ul>
+                            <li>Stocker le produit dans son emballage d'origine dans un endroit frais et sec</li>
+                            <li>Se référer aux indications portées sur l'étiquette et à la fiche de sécurité correspondante</li>
+                            <li>Produit destiné à un usage professionnel uniquement</li>
+                            <li>Formule déposée au Centre Antipoison de Nancy - Tel : 03 83 32 36 36</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">📦 Conditionnements</h3>
+                    <div class="section-content">
+                        <ul>
+                            <li>Carton de 2 x 5 L</li>
+                            <li>Carton de 12 x 1 L</li>
+                            <li>Carton de 12 x 750 ml</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FDS GREEN LINE -->
+        <div id="fds-greenline" class="page">
+            <button class="back-button" onclick="showPage('les-produits')">← Retour aux produits</button>
+
+            <div class="header">
+                <div class="logo">⚠️</div>
+                <h1>GREEN LINE Nettoyant Parfumé</h1>
+                <p class="subtitle">Fiche de Données de Sécurité</p>
+            </div>
+
+            <div class="current-page">
+                <h2>⚠️ Fiche de Données de Sécurité</h2>
+                <p>Informations de sécurité et recommandations</p>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 30px;">
+                <div class="link-button" onclick="window.open('https://www.dropbox.com/scl/fi/ns265yh69l9g3t18mbj3q/GreenLine-Nettoyant-parfum-5L-FDS.pdf?rlkey=9cspakniatjye97rtwsje9dz0&dl=1', '_blank')" style="display: inline-block;">
+                    📥 Télécharger la FDS PDF
+                </div>
+            </div>
+
+            <div class="fiche-detail">
+                <div class="section-card">
+                    <h3 class="section-title">🆔 Identification</h3>
+                    <div class="section-content">
+                        <ul>
+                            <li><strong>Nom du produit :</strong> GREEN LINE NETTOYANT PARFUME</li>
+                            <li><strong>Code du produit :</strong> 1135</li>
+                            <li><strong>Type de produit :</strong> Détergent</li>
+                            <li><strong>Usage :</strong> Utilisations professionnelles</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">⚠️ Classification des dangers</h3>
+                    <div class="section-content">
+                        <p><strong>Classification :</strong> Non classé selon le règlement (CE) N° 1272/2008 [CLP]</p>
+                        <p>A notre connaissance, ce produit ne présente pas de risque particulier, sous réserve de respecter les règles générales d'hygiène industrielle.</p>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">🩹 Premiers secours</h3>
+                    <div class="section-content">
+                        <p><strong>Conseils généraux :</strong> En cas de doute ou de symptômes persistants, toujours consulter un médecin.</p>
+                        <ul>
+                            <li><strong>Inhalation :</strong> S'il y a difficulté à respirer, transporter la victime à l'extérieur et la maintenir au repos</li>
+                            <li><strong>Contact avec la peau :</strong> Enlever les vêtements contaminés et les laver avant réutilisation</li>
+                            <li><strong>Contact avec les yeux :</strong> Rincer avec précaution à l'eau pendant plusieurs minutes. Enlever les lentilles de contact si possible. Si l'irritation persiste: consulter un médecin</li>
+                            <li><strong>Ingestion :</strong> Se rincer la bouche à l'eau, ne pas provoquer de vomissements, appeler un médecin</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">🔥 Mesures de lutte contre l'incendie</h3>
+                    <div class="section-content">
+                        <p><strong>Moyens d'extinction appropriés :</strong> Mousse, eau pulvérisée, poudre sèche, dioxyde de carbone</p>
+                        <p><strong>Moyens non appropriés :</strong> Ne pas utiliser un fort courant d'eau</p>
+                        <p><strong>Protection :</strong> Utiliser un appareil respiratoire autonome et un vêtement de protection chimiquement résistant</p>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">🧤 Équipement de protection individuelle</h3>
+                    <div class="section-content">
+                        <ul>
+                            <li><strong>Protection oculaire :</strong> Non requise dans les conditions d'emploi normales</li>
+                            <li><strong>Protection des mains :</strong> Gants en PVC résistant chimiquement (EN 374) ou gants en caoutchouc nitrile</li>
+                            <li><strong>Protection respiratoire :</strong> Normalement non nécessaire. Si ventilation insuffisante : appareil respiratoire avec filtre A/P2</li>
+                            <li><strong>Équipement spécial :</strong> Aucun en utilisation normale</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">📞 Numéros d'urgence</h3>
+                    <div class="section-content">
+                        <ul>
+                            <li><strong>France - Centre Antipoison Nancy :</strong> +33 3 83 22 50 50</li>
+                            <li><strong>France - ORFILA :</strong> +33 1 45 42 59 59 (coordonnées de tous les centres antipoison français)</li>
+                            <li><strong>Belgique - Centre Anti-Poisons :</strong> +32 70 245 245</li>
+                            <li><strong>Suisse - Tox Info Suisse :</strong> 145 (urgences) / +41 44 251 66 66 (non-urgences)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">🏪 Stockage et manipulation</h3>
+                    <div class="section-content">
+                        <ul>
+                            <li><strong>Manipulation :</strong> Assurer une bonne ventilation, éviter le contact avec la peau et les yeux</li>
+                            <li><strong>Stockage :</strong> Conserver dans l'emballage d'origine à température ambiante (5-40°C)</li>
+                            <li><strong>Hygiène :</strong> Ne pas manger, boire ou fumer en manipulant. Se laver les mains après manipulation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 class="section-title">🌍 Informations environnementales</h3>
+                    <div class="section-content">
+                        <p>Les agents de surface contenus dans cette préparation respectent les critères de biodégradabilité selon le Règlement (CE) n° 648/2004 relatif aux détergents.</p>
+                        <p><strong>Teneur en COV :</strong> 6,3% (COV Suisses)</p>
+                        <p><strong>Élimination :</strong> Code CED : 20 01 30 - détergents autres que ceux visés à la rubrique 20 01 29</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Masquer toutes les pages
+            const allPages = document.querySelectorAll('.page');
+            allPages.forEach(page => page.classList.remove('active'));
+            
+            // Afficher la page demandée
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
